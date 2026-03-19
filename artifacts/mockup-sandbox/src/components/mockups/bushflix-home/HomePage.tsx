@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Search, Bell } from "lucide-react";
 
 const profiles = [
-  { name: "Dad",    emoji: "👨", color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
-  { name: "Mom",    emoji: "👩", color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
-  { name: "Maggie", emoji: "👧", color: "#db2777", bg: "from-pink-600 to-pink-900" },
-  { name: "Mati",   emoji: "👦", color: "#ea580c", bg: "from-orange-600 to-orange-900" },
-  { name: "Pietro", emoji: "🧒", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
+  { name: "Dad",    img: "/__mockup/images/avatar-dad.png",    color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
+  { name: "Mom",    img: "/__mockup/images/avatar-mom.png",    color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
+  { name: "Maggie", img: "/__mockup/images/avatar-maggie.png", color: "#db2777", bg: "from-pink-600 to-pink-900" },
+  { name: "Mati",   img: "/__mockup/images/avatar-mati.png",   color: "#ea580c", bg: "from-orange-600 to-orange-900" },
+  { name: "Pietro", img: "/__mockup/images/avatar-pietro.png", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
 ];
 
 export function HomePage() {
@@ -19,12 +19,11 @@ export function HomePage() {
         className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden"
         style={{ background: "#0a0a0a" }}
       >
-        {/* subtle background */}
         <div className="absolute inset-0 opacity-20"
           style={{ background: "radial-gradient(ellipse at 50% 60%, #1e1b4b 0%, transparent 70%)" }} />
 
         <h1
-          className="text-4xl font-black select-none mb-2"
+          className="text-5xl font-black select-none mb-2"
           style={{
             background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)",
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
@@ -43,16 +42,21 @@ export function HomePage() {
               className="flex flex-col items-center gap-3 group"
             >
               <div
-                className={`w-28 h-28 rounded-xl bg-gradient-to-br ${p.bg} flex items-center justify-center text-5xl
-                  border-2 transition-all duration-200 group-hover:scale-105 group-hover:shadow-2xl`}
+                className="w-28 h-28 rounded-xl overflow-hidden border-2 transition-all duration-200 group-hover:scale-105 group-hover:shadow-2xl"
                 style={{
                   border: `2px solid ${p.color}33`,
                   boxShadow: `0 8px 32px ${p.color}22`,
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.border = `2px solid ${p.color}bb`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 12px 40px ${p.color}55`; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.border = `2px solid ${p.color}33`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 8px 32px ${p.color}22`; }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.border = `2px solid ${p.color}bb`;
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = `0 12px 40px ${p.color}55`;
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.border = `2px solid ${p.color}33`;
+                  (e.currentTarget as HTMLDivElement).style.boxShadow = `0 8px 32px ${p.color}22`;
+                }}
               >
-                {p.emoji}
+                <img src={p.img} alt={p.name} className="w-full h-full object-cover object-top" />
               </div>
               <span className="text-white/50 text-sm font-medium group-hover:text-white transition-colors">{p.name}</span>
             </button>
@@ -94,10 +98,10 @@ export function HomePage() {
           {/* Profile with switch option */}
           <div className="relative group">
             <div
-              className={`w-9 h-9 rounded-xl bg-gradient-to-br ${profile.bg} flex items-center justify-center text-lg cursor-pointer border-2 transition-all`}
+              className={`w-9 h-9 rounded-xl overflow-hidden cursor-pointer border-2 transition-all bg-gradient-to-br ${profile.bg}`}
               style={{ border: `2px solid ${profile.color}55` }}
             >
-              {profile.emoji}
+              <img src={profile.img} alt={profile.name} className="w-full h-full object-cover object-top" />
             </div>
             {/* Switch profile dropdown */}
             <div className="absolute right-0 top-full mt-2 w-44 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-200 translate-y-1 group-hover:translate-y-0"
@@ -106,7 +110,9 @@ export function HomePage() {
               {profiles.map(p => (
                 <button key={p.name} onClick={() => setActiveProfile(p.name)}
                   className="flex items-center gap-3 w-full px-3 py-2.5 hover:bg-white/5 transition-colors text-left">
-                  <div className={`w-7 h-7 rounded-lg bg-gradient-to-br ${p.bg} flex items-center justify-center text-base`}>{p.emoji}</div>
+                  <div className={`w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br ${p.bg} shrink-0`}>
+                    <img src={p.img} alt={p.name} className="w-full h-full object-cover object-top" />
+                  </div>
                   <span className={`text-sm ${p.name === activeProfile ? "text-white font-semibold" : "text-white/60"}`}>{p.name}</span>
                   {p.name === activeProfile && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-red-500" />}
                 </button>
@@ -163,10 +169,10 @@ export function HomePage() {
           </h3>
           <div className="flex gap-3">
             {[
-              { title: "Ozark Escape",  img: "/__mockup/images/card-ozark.png",     progress: "75%" },
-              { title: "Neon City",     img: "/__mockup/images/card-neoncity.png",   progress: "30%" },
-              { title: "Campfire Tales",img: "/__mockup/images/card-campfire.png",   progress: "90%" },
-              { title: "Space Pups",    img: "/__mockup/images/card-spacepups.png",  progress: "15%" },
+              { title: "Ozark Escape",   img: "/__mockup/images/card-ozark.png",    progress: "75%" },
+              { title: "Neon City",      img: "/__mockup/images/card-neoncity.png", progress: "30%" },
+              { title: "Campfire Tales", img: "/__mockup/images/card-campfire.png", progress: "90%" },
+              { title: "Space Pups",     img: "/__mockup/images/card-spacepups.png",progress: "15%" },
             ].map((show, i) => (
               <div key={i} className="relative group cursor-pointer shrink-0 rounded-lg overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-200 hover:scale-105 hover:z-20 shadow-lg" style={{ width: 200, height: 112 }}>
                 <img src={show.img} alt={show.title} className="absolute inset-0 w-full h-full object-cover" />

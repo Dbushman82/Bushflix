@@ -25,7 +25,7 @@ export function LoginPage() {
         {/* Logo */}
         <div className="absolute top-8 left-8 z-10">
           <h1
-            className="text-4xl font-black select-none"
+            className="text-5xl font-black select-none"
             style={{
               background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)",
               WebkitBackgroundClip: "text",
