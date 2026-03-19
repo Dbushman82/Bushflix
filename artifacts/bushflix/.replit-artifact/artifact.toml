@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Bushflix"
+version = "1.0.0"
+id = "artifacts/bushflix"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21687
+
+[services.development]
+run = "pnpm --filter @workspace/bushflix run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bushflix", "run", "build" ]
+publicDir = "artifacts/bushflix/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21687"
+BASE_PATH = "/"
