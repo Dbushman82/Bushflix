@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Search, Bell } from "lucide-react";
 
 const profiles = [
-  { name: "Dad",  emoji: "👨", color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
-  { name: "Mom",  emoji: "👩", color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
-  { name: "Jake", emoji: "👦", color: "#ea580c", bg: "from-orange-600 to-orange-900" },
-  { name: "Mia",  emoji: "🧑", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
+  { name: "Dad",    emoji: "👨", color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
+  { name: "Mom",    emoji: "👩", color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
+  { name: "Maggie", emoji: "👧", color: "#db2777", bg: "from-pink-600 to-pink-900" },
+  { name: "Mati",   emoji: "👦", color: "#ea580c", bg: "from-orange-600 to-orange-900" },
+  { name: "Pietro", emoji: "🧒", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
 ];
 
 export function HomePage() {
