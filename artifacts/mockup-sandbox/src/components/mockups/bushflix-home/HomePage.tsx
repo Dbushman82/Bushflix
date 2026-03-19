@@ -56,7 +56,7 @@ export function HomePage() {
                   (e.currentTarget as HTMLDivElement).style.boxShadow = `0 8px 32px ${p.color}22`;
                 }}
               >
-                <img src={p.img} alt={p.name} className="w-full h-full object-cover object-top" />
+                <img src={p.img} alt={p.name} className="w-full h-full object-cover object-center" />
               </div>
               <span className="text-white/50 text-sm font-medium group-hover:text-white transition-colors">{p.name}</span>
             </button>
@@ -101,7 +101,7 @@ export function HomePage() {
               className={`w-9 h-9 rounded-xl overflow-hidden cursor-pointer border-2 transition-all bg-gradient-to-br ${profile.bg}`}
               style={{ border: `2px solid ${profile.color}55` }}
             >
-              <img src={profile.img} alt={profile.name} className="w-full h-full object-cover object-top" />
+              <img src={profile.img} alt={profile.name} className="w-full h-full object-cover object-center" />
             </div>
             {/* Switch profile dropdown */}
             <div className="absolute right-0 top-full mt-2 w-44 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-200 translate-y-1 group-hover:translate-y-0"
@@ -111,7 +111,7 @@ export function HomePage() {
                 <button key={p.name} onClick={() => setActiveProfile(p.name)}
                   className="flex items-center gap-3 w-full px-3 py-2.5 hover:bg-white/5 transition-colors text-left">
                   <div className={`w-7 h-7 rounded-lg overflow-hidden bg-gradient-to-br ${p.bg} shrink-0`}>
-                    <img src={p.img} alt={p.name} className="w-full h-full object-cover object-top" />
+                    <img src={p.img} alt={p.name} className="w-full h-full object-cover object-center" />
                   </div>
                   <span className={`text-sm ${p.name === activeProfile ? "text-white font-semibold" : "text-white/60"}`}>{p.name}</span>
                   {p.name === activeProfile && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-red-500" />}
