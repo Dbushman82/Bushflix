@@ -9,25 +9,25 @@ export function LoginPage() {
   return (
     <div className="relative w-full h-screen flex overflow-hidden">
 
-      {/* ── LEFT PANEL — left side of image (girl character) ── */}
+      {/* ── LEFT — full wallpaper + logo ── */}
       <div className="flex-1 relative">
         <div
           className="absolute inset-0 bg-no-repeat"
           style={{
             backgroundImage: "url('/__mockup/images/family-bg.png')",
-            backgroundSize: "auto 100%",
-            backgroundPosition: "20% center",
+            backgroundSize: "cover",
+            backgroundPosition: "center 15%",
           }}
         />
-        {/* fade toward center */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-black/80" />
-        {/* dark top/bottom vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
+        {/* subtle vignette */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50" />
+        {/* fade on the right edge into the login panel */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/70" />
 
-        {/* Bushflix logo top-left */}
-        <div className="absolute top-7 left-8 z-10">
+        {/* Logo */}
+        <div className="absolute top-8 left-8 z-10">
           <h1
-            className="text-3xl font-black select-none"
+            className="text-4xl font-black select-none"
             style={{
               background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)",
               WebkitBackgroundClip: "text",
@@ -39,26 +39,24 @@ export function LoginPage() {
           >
             BUSHFLIX
           </h1>
-          <p className="text-white/30 text-[9px] tracking-[0.3em] uppercase mt-0.5">
+          <p className="text-white/40 text-[10px] tracking-[0.3em] uppercase mt-0.5">
             Private Family Streaming
           </p>
         </div>
       </div>
 
-      {/* ── CENTER — Login Card ── */}
+      {/* ── RIGHT — Login Panel ── */}
       <div
-        className="relative z-20 flex items-center justify-center shrink-0"
-        style={{ width: "420px" }}
+        className="relative z-10 flex items-center justify-center shrink-0"
+        style={{
+          width: "420px",
+          background: "rgba(6, 6, 6, 0.94)",
+          borderLeft: "1px solid rgba(255,255,255,0.06)",
+        }}
       >
-        {/* Dark backdrop behind the card */}
-        <div
-          className="absolute inset-0"
-          style={{ background: "rgba(4,4,4,0.92)" }}
-        />
-
-        <div className="relative w-full px-10 py-8">
-          <h2 className="text-white text-2xl font-bold mb-1 text-center">Welcome back</h2>
-          <p className="text-white/35 text-sm text-center mb-7">Sign in to continue watching</p>
+        <div className="w-full px-10 py-8">
+          <h2 className="text-white text-2xl font-bold mb-1">Welcome back</h2>
+          <p className="text-white/35 text-sm mb-7">Sign in to continue watching</p>
 
           <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
             {/* Email */}
@@ -159,7 +157,7 @@ export function LoginPage() {
               </button>
             </div>
 
-            {/* Sign In Button */}
+            {/* Sign In */}
             <button
               type="submit"
               className="w-full py-3 rounded-xl font-semibold text-white text-sm tracking-wide transition-all duration-200 active:scale-[0.98] mt-1"
@@ -228,22 +226,6 @@ export function LoginPage() {
             </button>
           </p>
         </div>
-      </div>
-
-      {/* ── RIGHT PANEL — right side of image (teen + grandma + kid) ── */}
-      <div className="flex-1 relative">
-        <div
-          className="absolute inset-0 bg-no-repeat"
-          style={{
-            backgroundImage: "url('/__mockup/images/family-bg.png')",
-            backgroundSize: "auto 100%",
-            backgroundPosition: "80% center",
-          }}
-        />
-        {/* fade toward center */}
-        <div className="absolute inset-0 bg-gradient-to-l from-black/40 via-black/10 to-black/80" />
-        {/* dark top/bottom vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
       </div>
 
     </div>
