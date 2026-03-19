@@ -2,6 +2,7 @@
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/bushflix-home/HomePage.tsx": () => import("../components/mockups/bushflix-home/HomePage.tsx"),
+  "./components/mockups/bushflix-live/LivePage.tsx": () => import("../components/mockups/bushflix-live/LivePage.tsx"),
   "./components/mockups/bushflix-login/LoginPage.tsx": () => import("../components/mockups/bushflix-login/LoginPage.tsx"),
   "./components/mockups/bushflix-movie/MoviePage.tsx": () => import("../components/mockups/bushflix-movie/MoviePage.tsx"),
   "./components/mockups/bushflix-series/SeriesPage.tsx": () => import("../components/mockups/bushflix-series/SeriesPage.tsx")
