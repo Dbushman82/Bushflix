@@ -14,32 +14,50 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative w-full h-screen flex overflow-hidden">
-      <div className="flex-1 relative">
+    <div className="relative w-full min-h-screen flex overflow-hidden">
+
+      {/* ── BACKGROUND (always visible, full-bleed on mobile) ── */}
+      <div className="absolute inset-0">
         <div className="absolute inset-0 bg-no-repeat"
           style={{ backgroundImage: "url('/images/family-bg.png')", backgroundSize: "cover", backgroundPosition: "center 15%" }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/70" />
-        <div className="absolute top-8 left-8 z-10">
-          <h1 className="text-5xl font-black select-none"
-            style={{ background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", letterSpacing: "0.18em", fontFamily: "'Impact', 'Arial Black', sans-serif" }}>
-            BUSHFLIX
-          </h1>
-          <p className="text-white/40 text-[10px] tracking-[0.3em] uppercase mt-0.5">Private Family Streaming</p>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/60" />
+        {/* On desktop: fade right edge into the panel */}
+        <div className="absolute inset-0 hidden md:block"
+          style={{ background: "linear-gradient(to right, transparent 40%, rgba(6,6,6,0.97) 70%, rgba(6,6,6,1) 100%)" }} />
+        {/* On mobile: darken more so form is legible */}
+        <div className="absolute inset-0 md:hidden bg-black/60" />
       </div>
 
-      <div className="relative z-10 flex items-center justify-center shrink-0"
-        style={{ width: "420px", background: "rgba(6,6,6,0.94)", borderLeft: "1px solid rgba(255,255,255,0.06)" }}>
-        <div className="w-full px-10 py-8">
+      {/* ── LOGO (top-left, always visible) ── */}
+      <div className="absolute top-8 left-8 z-10">
+        <h1 className="text-4xl md:text-5xl font-black select-none"
+          style={{ background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", letterSpacing: "0.18em", fontFamily: "'Impact', 'Arial Black', sans-serif" }}>
+          BUSHFLIX
+        </h1>
+        <p className="text-white/40 text-[10px] tracking-[0.3em] uppercase mt-0.5">Private Family Streaming</p>
+      </div>
+
+      {/* ── SPACER: pushes form to right on desktop ── */}
+      <div className="hidden md:flex flex-1" />
+
+      {/* ── LOGIN PANEL ── */}
+      <div className="relative z-10 w-full md:w-[420px] md:shrink-0 flex items-center justify-center min-h-screen md:min-h-0"
+        style={{ background: "rgba(6,6,6,0)" }}>
+        <div className="w-full max-w-sm md:max-w-none mx-auto px-6 py-8 md:px-10 md:py-8 rounded-2xl md:rounded-none"
+          style={{ background: "rgba(6,6,6,0.88)", backdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.06)" }}>
+
+          {/* Spacer for logo on mobile */}
+          <div className="h-16 md:h-0" />
+
           <h2 className="text-white text-2xl font-bold mb-1">Welcome back</h2>
-          <p className="text-white/35 text-sm mb-7">Sign in to continue watching</p>
+          <p className="text-white/35 text-sm mb-1">Sign in to continue watching</p>
+          <p className="text-white/25 text-xs mb-6 italic">Any email and password will work for this demo</p>
 
           <form className="space-y-4" onSubmit={handleSignIn}>
             <div className="space-y-1.5">
               <label className="block text-white/45 text-[11px] font-medium tracking-widest uppercase">Email</label>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="you@example.com" autoComplete="email"
                 className="w-full px-4 py-3 rounded-xl text-white placeholder-white/20 text-sm outline-none transition-all duration-200"
                 style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)" }}
                 onFocus={(e) => { e.target.style.border = "1px solid rgba(229,9,20,0.55)"; e.target.style.boxShadow = "0 0 0 3px rgba(229,9,20,0.1)"; }}
@@ -51,7 +69,7 @@ export default function LoginPage() {
               <label className="block text-white/45 text-[11px] font-medium tracking-widest uppercase">Password</label>
               <div className="relative">
                 <input type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="••••••••" autoComplete="current-password"
                   className="w-full px-4 py-3 pr-11 rounded-xl text-white placeholder-white/20 text-sm outline-none transition-all duration-200"
                   style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.1)" }}
                   onFocus={(e) => { e.target.style.border = "1px solid rgba(229,9,20,0.55)"; e.target.style.boxShadow = "0 0 0 3px rgba(229,9,20,0.1)"; }}
