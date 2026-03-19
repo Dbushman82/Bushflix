@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Search, Bell } from "lucide-react";
 
 const profiles = [
-  { name: "Dad",    img: "/__mockup/images/avatar-dad.png",    color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
-  { name: "Mom",    img: "/__mockup/images/avatar-mom.png",    color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
-  { name: "Maggie", img: "/__mockup/images/avatar-maggie.png", color: "#db2777", bg: "from-pink-600 to-pink-900" },
-  { name: "Mati",   img: "/__mockup/images/avatar-mati.png",   color: "#ea580c", bg: "from-orange-600 to-orange-900" },
-  { name: "Pietro", img: "/__mockup/images/avatar-pietro.png", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
+  { name: "Dad",    img: "/__mockup/images/face-dad.png",    color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
+  { name: "Mom",    img: "/__mockup/images/face-mom.png",    color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
+  { name: "Maggie", img: "/__mockup/images/face-maggie.png", color: "#db2777", bg: "from-pink-600 to-pink-900" },
+  { name: "Mati",   img: "/__mockup/images/face-mati.png",   color: "#ea580c", bg: "from-orange-600 to-orange-900" },
+  { name: "Pietro", img: "/__mockup/images/face-pietro.png", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
 ];
 
 export function HomePage() {
