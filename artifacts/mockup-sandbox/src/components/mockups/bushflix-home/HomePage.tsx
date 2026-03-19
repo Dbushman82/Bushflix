@@ -1,112 +1,178 @@
+import { useState } from "react";
 import { Search, Bell } from "lucide-react";
 
+const profiles = [
+  { name: "Dad",  emoji: "👨", color: "#1d4ed8", bg: "from-blue-700 to-blue-900" },
+  { name: "Mom",  emoji: "👩", color: "#7c3aed", bg: "from-purple-700 to-purple-900" },
+  { name: "Jake", emoji: "👦", color: "#ea580c", bg: "from-orange-600 to-orange-900" },
+  { name: "Mia",  emoji: "🧑", color: "#059669", bg: "from-emerald-600 to-emerald-900" },
+];
+
 export function HomePage() {
+  const [activeProfile, setActiveProfile] = useState<string | null>(null);
+
+  /* ── WHO'S WATCHING SCREEN ── */
+  if (!activeProfile) {
+    return (
+      <div
+        className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden"
+        style={{ background: "#0a0a0a" }}
+      >
+        {/* subtle background */}
+        <div className="absolute inset-0 opacity-20"
+          style={{ background: "radial-gradient(ellipse at 50% 60%, #1e1b4b 0%, transparent 70%)" }} />
+
+        <h1
+          className="text-4xl font-black select-none mb-2"
+          style={{
+            background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)",
+            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+            letterSpacing: "0.18em", fontFamily: "'Impact', 'Arial Black', sans-serif",
+          }}
+        >BUSHFLIX</h1>
+
+        <h2 className="text-white text-2xl font-semibold mb-1 mt-6">Who's watching?</h2>
+        <p className="text-white/35 text-sm mb-10">Choose your profile to continue</p>
+
+        <div className="flex gap-6">
+          {profiles.map((p) => (
+            <button
+              key={p.name}
+              onClick={() => setActiveProfile(p.name)}
+              className="flex flex-col items-center gap-3 group"
+            >
+              <div
+                className={`w-28 h-28 rounded-xl bg-gradient-to-br ${p.bg} flex items-center justify-center text-5xl
+                  border-2 transition-all duration-200 group-hover:scale-105 group-hover:shadow-2xl`}
+                style={{
+                  border: `2px solid ${p.color}33`,
+                  boxShadow: `0 8px 32px ${p.color}22`,
+                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.border = `2px solid ${p.color}bb`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 12px 40px ${p.color}55`; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.border = `2px solid ${p.color}33`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 8px 32px ${p.color}22`; }}
+              >
+                {p.emoji}
+              </div>
+              <span className="text-white/50 text-sm font-medium group-hover:text-white transition-colors">{p.name}</span>
+            </button>
+          ))}
+        </div>
+
+        <button className="mt-10 text-white/25 text-xs hover:text-white/50 transition-colors border border-white/10 px-4 py-2 rounded-lg hover:border-white/25">
+          + Add Profile
+        </button>
+      </div>
+    );
+  }
+
+  const profile = profiles.find(p => p.name === activeProfile)!;
+
+  /* ── MAIN HOME SCREEN ── */
   return (
     <div className="w-full h-screen bg-[#080808] text-white overflow-hidden flex flex-col font-sans">
-      
-      {/* ── TOP NAV ── */}
+
+      {/* TOP NAV */}
       <nav className="absolute top-0 left-0 w-full z-50 flex items-center justify-between px-10 py-5 bg-gradient-to-b from-black/80 to-transparent">
         <div className="flex items-center gap-10">
-          <h1
-            className="text-3xl font-black select-none"
+          <h1 className="text-3xl font-black select-none"
             style={{
               background: "linear-gradient(135deg, #e50914 0%, #ff4f2b 55%, #ffc200 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              letterSpacing: "0.15em",
-              fontFamily: "'Impact', 'Arial Black', sans-serif",
-            }}
-          >
-            BUSHFLIX
-          </h1>
-          <div className="hidden md:flex items-center gap-6 text-sm font-medium text-white/70">
+              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
+              letterSpacing: "0.15em", fontFamily: "'Impact', 'Arial Black', sans-serif",
+            }}>BUSHFLIX</h1>
+          <div className="flex items-center gap-6 text-sm font-medium text-white/70">
             <a href="#" className="text-white font-semibold">Home</a>
             <a href="#" className="hover:text-white/90 transition-colors">Movies</a>
             <a href="#" className="hover:text-white/90 transition-colors">TV Series</a>
             <a href="#" className="hover:text-white/90 transition-colors">Kids</a>
           </div>
         </div>
-        <div className="flex items-center gap-6 text-white/80">
-          <button className="hover:text-white transition-colors">
-            <Search className="w-5 h-5" />
-          </button>
-          <button className="hover:text-white transition-colors">
-            <Bell className="w-5 h-5" />
-          </button>
-          <div className="w-8 h-8 rounded-full cursor-pointer flex items-center justify-center text-sm border border-blue-500/30 bg-blue-500/20 hover:border-blue-500/60 transition-colors">
-            👨
+        <div className="flex items-center gap-5 text-white/80">
+          <button className="hover:text-white transition-colors"><Search className="w-5 h-5" /></button>
+          <button className="hover:text-white transition-colors"><Bell className="w-5 h-5" /></button>
+          {/* Profile with switch option */}
+          <div className="relative group">
+            <div
+              className={`w-9 h-9 rounded-xl bg-gradient-to-br ${profile.bg} flex items-center justify-center text-lg cursor-pointer border-2 transition-all`}
+              style={{ border: `2px solid ${profile.color}55` }}
+            >
+              {profile.emoji}
+            </div>
+            {/* Switch profile dropdown */}
+            <div className="absolute right-0 top-full mt-2 w-44 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-200 translate-y-1 group-hover:translate-y-0"
+              style={{ background: "rgba(18,18,18,0.97)", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 16px 40px rgba(0,0,0,0.7)" }}>
+              <div className="px-3 py-2 text-white/30 text-[10px] uppercase tracking-widest border-b border-white/5">Switch Profile</div>
+              {profiles.map(p => (
+                <button key={p.name} onClick={() => setActiveProfile(p.name)}
+                  className="flex items-center gap-3 w-full px-3 py-2.5 hover:bg-white/5 transition-colors text-left">
+                  <div className={`w-7 h-7 rounded-lg bg-gradient-to-br ${p.bg} flex items-center justify-center text-base`}>{p.emoji}</div>
+                  <span className={`text-sm ${p.name === activeProfile ? "text-white font-semibold" : "text-white/60"}`}>{p.name}</span>
+                  {p.name === activeProfile && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-red-500" />}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </nav>
 
-      {/* ── HERO SECTION ── */}
-      <div 
-        className="relative shrink-0 flex items-center px-10"
-        style={{ height: '45vh' }}
-      >
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            background: `
-              linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0.4) 60%, rgba(8,8,8,0) 100%),
-              linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 25%),
-              linear-gradient(135deg, #0f172a 0%, #31135e 50%, #1e3a8a 100%)
-            `
-          }}
-        />
-        <div className="relative z-10 max-w-2xl mt-12">
+      {/* HERO */}
+      <div className="relative shrink-0 flex items-center px-10" style={{ height: "42vh" }}>
+        <div className="absolute inset-0 z-0">
+          <img src="/__mockup/images/hero-mountain.png" alt="hero"
+            className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0" style={{
+            background: "linear-gradient(to right, rgba(8,8,8,1) 0%, rgba(8,8,8,0.5) 55%, rgba(8,8,8,0.1) 100%)"
+          }} />
+          <div className="absolute inset-0" style={{
+            background: "linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 35%)"
+          }} />
+        </div>
+        <div className="relative z-10 max-w-xl mt-10">
           <div className="flex items-center gap-3 mb-2 text-xs font-bold tracking-widest text-white/50 uppercase">
             <span>Bushflix Original</span>
             <span className="w-1 h-1 rounded-full bg-white/30" />
-            <span className="text-yellow-500">4.8 ★</span>
+            <span className="text-yellow-400">4.8 ★</span>
           </div>
-          <h2 className="text-6xl font-black mb-3 tracking-tight drop-shadow-lg font-serif">
+          <h2 className="text-5xl font-black mb-3 tracking-tight drop-shadow-lg" style={{ fontFamily: "serif" }}>
             The Mountain Trail
           </h2>
-          <p className="text-white/70 text-sm leading-relaxed mb-6 max-w-xl text-balance">
-            A family sets out on a cross-country adventure, only to discover that the greatest journey is the one that brings them closer together. Will they brave the storm?
+          <p className="text-white/65 text-sm leading-relaxed mb-5 max-w-lg">
+            A family sets out on a cross-country adventure, only to discover the greatest journey is the one that brings them closer together.
           </p>
-          <div className="flex items-center gap-4">
-            <button 
-              className="flex items-center gap-2 px-6 py-2.5 bg-white text-black rounded-md font-bold hover:bg-white/90 transition-all active:scale-95"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          <div className="flex items-center gap-3">
+            <button className="flex items-center gap-2 px-6 py-2.5 bg-white text-black rounded-md font-bold hover:bg-white/90 transition-all active:scale-95">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
               Play Now
             </button>
-            <button 
-              className="flex items-center gap-2 px-6 py-2.5 bg-white/20 text-white rounded-md font-bold hover:bg-white/30 backdrop-blur-md transition-all active:scale-95"
-            >
-              <span className="text-xl leading-none">+</span>
-              My List
+            <button className="flex items-center gap-2 px-5 py-2.5 bg-white/15 text-white rounded-md font-bold hover:bg-white/25 backdrop-blur-md transition-all active:scale-95">
+              <span className="text-lg leading-none">+</span> My List
             </button>
           </div>
         </div>
       </div>
 
-      {/* ── CONTENT ROWS ── */}
-      <div className="flex-1 flex flex-col justify-center px-10 gap-5 z-10 pb-4">
-        
-        {/* Row 1: Continue Watching */}
+      {/* CONTENT ROWS */}
+      <div className="flex-1 flex flex-col justify-evenly px-10 z-10 pb-2">
+
+        {/* Continue Watching */}
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-white/90 flex items-center gap-2">
+          <h3 className="text-base font-semibold text-white/90 flex items-center gap-2">
             Continue Watching
-            <span className="text-xs font-normal text-white/40 border border-white/10 px-2 py-0.5 rounded-full">For Dad</span>
+            <span className="text-xs font-normal text-white/35 border border-white/10 px-2 py-0.5 rounded-full">For {activeProfile}</span>
           </h3>
-          <div className="flex gap-4">
+          <div className="flex gap-3">
             {[
-              { title: "Ozark Escape", grad: "linear-gradient(135deg, #111827, #065f46)", progress: "75%" },
-              { title: "Tech Hunters", grad: "linear-gradient(135deg, #312e81, #1e1b4b)", progress: "30%" },
-              { title: "River's Edge", grad: "linear-gradient(135deg, #7c2d12, #450a0a)", progress: "90%" },
-              { title: "Skyward", grad: "linear-gradient(135deg, #0f766e, #172554)", progress: "15%" },
+              { title: "Ozark Escape",  img: "/__mockup/images/card-ozark.png",     progress: "75%" },
+              { title: "Neon City",     img: "/__mockup/images/card-neoncity.png",   progress: "30%" },
+              { title: "Campfire Tales",img: "/__mockup/images/card-campfire.png",   progress: "90%" },
+              { title: "Space Pups",    img: "/__mockup/images/card-spacepups.png",  progress: "15%" },
             ].map((show, i) => (
-              <div key={i} className="relative group cursor-pointer shrink-0 rounded-md overflow-hidden border border-white/10 transition-transform duration-300 hover:scale-105 hover:border-white/30 hover:z-20 shadow-lg" style={{ width: 180, height: 100 }}>
-                <div className="absolute inset-0" style={{ background: show.grad }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-                <div className="absolute inset-0 p-3 flex flex-col justify-end">
-                  <span className="text-sm font-bold text-white shadow-black drop-shadow-md">{show.title}</span>
+              <div key={i} className="relative group cursor-pointer shrink-0 rounded-lg overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-200 hover:scale-105 hover:z-20 shadow-lg" style={{ width: 200, height: 112 }}>
+                <img src={show.img} alt={show.title} className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                <div className="absolute bottom-6 left-3 right-3">
+                  <span className="text-xs font-bold text-white drop-shadow-md">{show.title}</span>
                 </div>
-                {/* Progress Bar */}
                 <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
                   <div className="h-full bg-[#e50914]" style={{ width: show.progress }} />
                 </div>
@@ -115,45 +181,45 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Row 2: Family Picks */}
+        {/* Family Picks */}
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-white/90">Family Picks</h3>
-          <div className="flex gap-4">
+          <h3 className="text-base font-semibold text-white/90">Family Picks</h3>
+          <div className="flex gap-3">
             {[
-              { title: "Campfire Tales", grad: "linear-gradient(135deg, #b45309, #78350f)" },
-              { title: "The Magic Barn", grad: "linear-gradient(135deg, #4d7c0f, #14532d)" },
-              { title: "Space Pups", grad: "linear-gradient(135deg, #6d28d9, #312e81)" },
-              { title: "Ocean Deep", grad: "linear-gradient(135deg, #0369a1, #082f49)" },
-              { title: "Mystery Island", grad: "linear-gradient(135deg, #be185d, #831843)" },
+              { title: "The Mountain Trail", img: "/__mockup/images/hero-mountain.png" },
+              { title: "Campfire Tales",     img: "/__mockup/images/card-campfire.png" },
+              { title: "Space Pups",         img: "/__mockup/images/card-spacepups.png" },
+              { title: "Willow Creek",       img: "/__mockup/images/backdrop-willow.png" },
+              { title: "Starfall",           img: "/__mockup/images/backdrop-starfall.png" },
             ].map((show, i) => (
-              <div key={i} className="relative group cursor-pointer shrink-0 rounded-md overflow-hidden border border-white/10 transition-transform duration-300 hover:scale-105 hover:border-white/30 hover:z-20 shadow-lg" style={{ width: 160, height: 90 }}>
-                <div className="absolute inset-0" style={{ background: show.grad }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
+              <div key={i} className="relative group cursor-pointer shrink-0 rounded-lg overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-200 hover:scale-105 hover:z-20 shadow-lg" style={{ width: 170, height: 95 }}>
+                <img src={show.img} alt={show.title} className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                 <div className="absolute bottom-2 left-3 right-2">
-                  <span className="text-xs font-bold text-white shadow-black drop-shadow-md">{show.title}</span>
+                  <span className="text-[11px] font-bold text-white drop-shadow-md">{show.title}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Row 3: New This Week */}
+        {/* New This Week */}
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-white/90">New This Week</h3>
-          <div className="flex gap-4">
+          <h3 className="text-base font-semibold text-white/90">New This Week</h3>
+          <div className="flex gap-3">
             {[
-              { title: "Desert Sun", grad: "linear-gradient(135deg, #d97706, #9a3412)" },
-              { title: "Neon City", grad: "linear-gradient(135deg, #c026d3, #701a75)" },
-              { title: "Frozen Paths", grad: "linear-gradient(135deg, #0284c7, #1e3a8a)" },
-              { title: "The Great Oak", grad: "linear-gradient(135deg, #16a34a, #064e3b)" },
-              { title: "Silver Lining", grad: "linear-gradient(135deg, #475569, #0f172a)" },
+              { title: "Starfall",           img: "/__mockup/images/backdrop-starfall.png", isNew: true },
+              { title: "Neon City",          img: "/__mockup/images/card-neoncity.png" },
+              { title: "Ozark Escape",       img: "/__mockup/images/card-ozark.png" },
+              { title: "The Mountain Trail", img: "/__mockup/images/hero-mountain.png" },
+              { title: "Willow Creek",       img: "/__mockup/images/backdrop-willow.png" },
             ].map((show, i) => (
-              <div key={i} className="relative group cursor-pointer shrink-0 rounded-md overflow-hidden border border-white/10 transition-transform duration-300 hover:scale-105 hover:border-white/30 hover:z-20 shadow-lg" style={{ width: 160, height: 90 }}>
-                <div className="absolute inset-0" style={{ background: show.grad }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
-                {i === 0 && <div className="absolute top-0 right-0 bg-[#e50914] text-[9px] font-bold px-1.5 py-0.5 rounded-bl-md">NEW</div>}
+              <div key={i} className="relative group cursor-pointer shrink-0 rounded-lg overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-200 hover:scale-105 hover:z-20 shadow-lg" style={{ width: 170, height: 95 }}>
+                <img src={show.img} alt={show.title} className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                {show.isNew && <div className="absolute top-0 right-0 bg-[#e50914] text-[9px] font-bold px-1.5 py-0.5 rounded-bl-md">NEW</div>}
                 <div className="absolute bottom-2 left-3 right-2">
-                  <span className="text-xs font-bold text-white shadow-black drop-shadow-md">{show.title}</span>
+                  <span className="text-[11px] font-bold text-white drop-shadow-md">{show.title}</span>
                 </div>
               </div>
             ))}
