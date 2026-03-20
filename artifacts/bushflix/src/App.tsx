@@ -1,5 +1,6 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import LoginPage from "@/pages/LoginPage";
+import ProfilePage from "@/pages/ProfilePage";
 import HomePage from "@/pages/HomePage";
 import MoviePage from "@/pages/MoviePage";
 import SeriesPage from "@/pages/SeriesPage";
@@ -9,6 +10,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LoginPage} />
+      <Route path="/profile" component={ProfilePage} />
       <Route path="/home" component={HomePage} />
       <Route path="/movie" component={MoviePage} />
       <Route path="/series" component={SeriesPage} />

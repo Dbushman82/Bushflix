@@ -10,7 +10,7 @@ export default function LoginPage() {
 
   function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
-    navigate("/home");
+    navigate("/profile");
   }
 
   return (
